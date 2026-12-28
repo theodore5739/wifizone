@@ -1,0 +1,27 @@
+{
+  "name": "wifi-infas-captive-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portail captif étudiant isolé avec UniFi, Express et MySQL",
+  "main": "app.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "hash-admin-password": "node scripts/hash-admin-password.js",
+    "create-admin-account": "node scripts/create-admin-account.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "mysql2": "^3.14.4",
+    "session-file-store": "^1.5.0"
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5f7">
+  <title>Administration Wi-Fi | INFAS</title>
+  <link rel="stylesheet" href="/style.css?v=admin-20261228-1">
+</head>
+<body class="admin-login-screen">
+  <main class="admin-login-wrap">
+    <section class="admin-login-card" aria-labelledby="page-title">
+      <a class="admin-login-brand" href="/" aria-label="Portail Wi-Fi INFAS">
+        <img src="/images/infas-logo.png" alt="Logo INFAS">
+        <span>INFAS <small>Portail Wi-Fi</small></span>
+      </a>
+      <div class="admin-login-heading">
+        <span class="admin-eyebrow">ESPACE PROFESSIONNEL</span>
+        <h1 id="page-title">Administration</h1>
+        <p>Connectez-vous pour gérer les comptes étudiants et leurs accès Wi-Fi.</p>
+      </div>
+      <% if (error) { %><p class="admin-login-error" role="alert"><%= error %></p><% } %>
+      <form class="admin-login-form" method="post" action="/wifi-admin/login">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="admin-field">
+          <label for="username">Identifiant</label>
+          <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+        </div>
+        <div class="admin-field">
+          <label for="password">Mot de passe</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="admin-primary-button" type="submit">Ouvrir mon espace</button>
+      </form>
+      <p class="admin-login-footnote">Accès réservé à l’équipe d’administration.</p>
+    </section>
+  </main>
+</body>
+</html>
